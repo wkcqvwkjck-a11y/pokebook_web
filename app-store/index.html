@@ -3,12 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PokeBook sur l’App Store</title>
-  <meta http-equiv="refresh" content="0; url=https://apps.apple.com/fr/app/id6827129785">
+  <title>Télécharger PokeBook</title>
   <link rel="canonical" href="https://apps.apple.com/fr/app/id6827129785">
-  <script>window.location.replace('https://apps.apple.com/fr/app/id6827129785');</script>
+  <script>
+    // Compte la visite (plateforme, source) puis redirige vers le store adapté.
+    (function () {
+      var target = new URL('https://pokebook-referrals.zastavnetchi-victor-bf0.workers.dev/go/app-store');
+      var src = new URLSearchParams(location.search).get('src');
+      if (src) target.searchParams.set('src', src);
+      try { if (document.referrer) target.searchParams.set('ref', new URL(document.referrer).hostname); } catch (e) {}
+      location.replace(target.href);
+    })();
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=https://pokebook-referrals.zastavnetchi-victor-bf0.workers.dev/go/app-store"></noscript>
 </head>
 <body>
-  <p><a href="https://apps.apple.com/fr/app/id6827129785">Ouvrir PokeBook sur l’App Store</a></p>
+  <p><a href="https://pokebook-referrals.zastavnetchi-victor-bf0.workers.dev/go/app-store">Télécharger PokeBook</a></p>
 </body>
 </html>
