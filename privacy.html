@@ -82,9 +82,9 @@
         <a class="back-link" href="index.html">&larr; Retour à l'accueil</a>
 
         <h1>Politique de Confidentialité</h1>
-        <div class="date">Dernière mise à jour : 2 novembre 2026</div>
+        <div class="date">Dernière mise à jour : 10 décembre 2026</div>
 
-        <p>La présente politique de confidentialité décrit comment l'application <strong>PokeBook</strong> (« l'Application ») collecte, utilise et protège vos informations lorsque vous utilisez notre service sur iOS.</p>
+        <p>La présente politique de confidentialité décrit comment l'application <strong>PokeBook</strong> (« l'Application ») collecte, utilise et protège vos informations lorsque vous utilisez notre service sur iOS et Android. Les particularités de la version Android sont précisées dans la section « Application Android ».</p>
 
         <p>Nous attachons une importance primordiale au respect de votre vie privée. PokeBook est conçue selon le principe de minimisation des données (Privacy by Design) : nous limitons les données transmises et expliquons ci-dessous les traitements nécessaires aux fonctionnalités, à la mesure d’usage et, avec votre accord pour la reconnaissance IA, les usages du fournisseur de modèles.</p>
 
@@ -104,6 +104,17 @@
             <li><strong>Mesure d’usage :</strong> PokeBook utilise Mixpanel pour mesurer les étapes et sous-étapes de l’onboarding consultées ainsi que les tentatives, réussites, échecs et annulations de scan. Ces événements sont associés à un identifiant aléatoire pseudonyme, à la langue de l’interface, à la version de l’application et à des métadonnées techniques du terminal. Si vous utilisez le parrainage, l’identifiant d’un scan peut aussi être associé à votre compte de parrainage pour gérer les crédits. Aucun prénom, e-mail, réponse au questionnaire, texte reconnu ou photo n’est transmis à Mixpanel. Aucun enregistrement de session n’est activé et la géolocalisation à partir de l’adresse IP est désactivée.</li>
         </ul>
 
+        <h2 id="android">Application Android</h2>
+        <p>La version Android (Google Play) suit les mêmes principes que ci-dessus, avec les différences suivantes :</p>
+        <ul>
+            <li><strong>Autorisations :</strong> l'accès à la caméra sert uniquement au scan des cartes, selon le même parcours et le même consentement IA que sur iOS. L'import d'une photo passe par le sélecteur de photos d'Android : seule l'image choisie est accessible à l'Application. Les effets holographiques n'utilisent aucune donnée transmise.</li>
+            <li><strong>Connexion Google et parrainage :</strong> le parrainage utilise la connexion Google à la place de la connexion Apple. Notre service vérifie le jeton fourni par Google et ne conserve que l'identifiant de compte Google propre à PokeBook, avec le code d'invitation, les liens de parrainage et les mouvements de crédits. Votre nom Google peut s'afficher dans l'Application mais n'est pas conservé par notre service ; votre adresse e-mail n'est pas conservée.</li>
+            <li><strong>Achats et abonnements :</strong> les paiements sont traités exclusivement par Google Play. PokeBook n'a jamais accès à vos coordonnées bancaires ni au mot de passe de votre compte Google. RevenueCat valide les achats Google Play dans les mêmes conditions que pour l'App Store.</li>
+            <li><strong>Mesure d'usage :</strong> la version Android n'intègre pas Mixpanel ; aucun événement de mesure d'usage n'est envoyé.</li>
+            <li><strong>Données de collection :</strong> elles sont stockées localement sur votre appareil Android et supprimées à la désinstallation de l'Application.</li>
+        </ul>
+        <p id="suppression-compte"><strong>Supprimer votre compte :</strong> dans l'Application, ouvrez Réglages puis « Supprimer toutes mes données » : votre compte de parrainage et ses données sont effacés de notre service, puis les données locales. Sans accès à l'Application, écrivez à <a href="mailto:contact@pokebook.fr">contact@pokebook.fr</a> depuis l'adresse de votre compte Google en demandant la suppression ; nous effaçons le compte et ses données de parrainage sous 30 jours. Les informations d'achat peuvent être conservées par Google Play et RevenueCat selon leurs obligations légales.</p>
+
         <h2>3. Utilisation des données</h2>
         <p>Les données traitées par PokeBook et ses prestataires servent aux finalités suivantes :</p>
         <ul>
@@ -120,6 +131,7 @@
         <p>Pour assurer le fonctionnement technique du service et mesurer son usage, certaines données peuvent être traitées par les prestataires suivants :</p>
         <ul>
             <li><strong>Apple Inc. :</strong> Pour le traitement sécurisé des paiements et la validation des abonnements In-App via l'App Store.</li>
+            <li><strong>Google LLC :</strong> Sur Android, pour la connexion avec Google et le traitement des paiements et abonnements via Google Play.</li>
             <li><strong>RevenueCat :</strong> Pour vérifier les droits Premium et gérer les abonnements à partir des transactions App Store, avec des informations techniques et un identifiant pseudonyme. RevenueCat ne traite pas vos coordonnées bancaires.</li>
             <li><strong>Fournisseurs d'infrastructure d'hébergement :</strong> Pour acheminer les requêtes de consultation de cotes et d'identification de cartes de manière chiffrée (HTTPS / TLS).</li>
             <li><strong>Cloudflare :</strong> Pour héberger le relais de reconnaissance et le service de parrainage, notamment les identifiants de compte et les données nécessaires à la gestion des invitations et crédits.</li>

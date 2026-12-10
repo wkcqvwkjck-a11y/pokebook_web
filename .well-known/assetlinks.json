@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.vzstudio.pokebook",
+      "sha256_cert_fingerprints": [
+        "B6:69:1F:C4:23:8C:FD:61:6A:9B:9E:38:FF:11:2D:DE:0E:D7:2E:97:14:CB:FB:99:40:1E:82:B5:9E:77:EE:A5",
+        "0D:D5:2C:7C:68:2E:B2:BE:BF:E9:E5:23:61:41:14:FB:36:FC:CD:01:CC:65:67:76:BE:7D:9F:57:D8:87:1B:12"
+      ]
+    }
+  }
+]
