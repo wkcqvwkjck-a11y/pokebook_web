@@ -2,21 +2,175 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PokeBook sur Android</title>
-  <meta name="description" content="PokeBook arrive bientôt sur Google Play.">
-  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PokeBook arrive sur Android</title>
+  <meta name="description" content="Inscris-toi pour être prévenu dès la sortie de PokeBook sur Android. Un petit cadeau t’attend.">
+  <meta name="theme-color" content="#0C0C11">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PokeBook arrive sur Android">
+  <meta property="og:description" content="Inscris-toi pour être prévenu dès la sortie. Un petit cadeau t’attend.">
+  <meta property="og:image" content="https://pokebook.fr/invite/pokebook-icon.png">
+  <meta name="twitter:card" content="summary">
   <link rel="icon" href="/invite/pokebook-icon.png" type="image/png">
   <style>
-    body { margin: 0; padding: 2rem 1rem; background: #f6f7fb; color: #151923; font: 16px -apple-system, BlinkMacSystemFont, sans-serif; text-align: center; }
-    main { max-width: 32rem; margin: 8vh auto; padding: 2rem; border-radius: 1.5rem; background: white; }
-    img { width: 6rem; height: 6rem; border-radius: 1.4rem; }
-    p { line-height: 1.5; }
-    @media (prefers-color-scheme: dark) { body { background: #101118; color: #f5f5f7; } main { background: #22232c; } }
+    :root {
+      color-scheme: dark;
+      --bg: #0C0C11;
+      --text: #F5F5F7;
+      --text-2: #A6A6B0;
+      --text-3: #73737D;
+      --holo: linear-gradient(100deg, #2470F0, #7C5CFF 30%, #39C5FF 55%, #9DFFCB 75%, #2470F0);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--text); }
+    body { font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    .scene { position: relative; min-height: 100svh; display: grid; place-items: center; padding: 4rem 1.25rem calc(26svh + 2rem); isolation: isolate; overflow: hidden; }
+
+    /* Halo bleu PokeBook */
+    .scene::before {
+      content: ""; position: absolute; inset: 0; z-index: -3;
+      background:
+        radial-gradient(60% 55% at 50% 62%, rgba(36,112,240,.28), transparent 70%),
+        radial-gradient(40% 35% at 50% 70%, rgba(124,92,255,.18), transparent 70%);
+    }
+    .stars { position: absolute; inset: 0; z-index: -2; pointer-events: none; }
+    .stars i { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff; opacity: .35; animation: twinkle 4s ease-in-out infinite; }
+    @keyframes twinkle { 50% { opacity: .08; } }
+
+    /* Horizon holographique */
+    .horizon { position: absolute; left: 50%; bottom: calc(-160vw + 24svh); width: 160vw; aspect-ratio: 1; transform: translateX(-50%); z-index: -1; pointer-events: none; }
+    .horizon::before {
+      content: ""; position: absolute; inset: -3px; border-radius: 50%;
+      background: var(--holo); background-size: 200% 100%; animation: holo 8s linear infinite;
+      -webkit-mask: radial-gradient(circle, transparent 69.6%, #000 70.4%); mask: radial-gradient(circle, transparent 69.6%, #000 70.4%);
+    }
+    .horizon::after {
+      content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--bg);
+      box-shadow: 0 -30px 80px rgba(57,197,255,.35), 0 -80px 160px rgba(36,112,240,.35);
+    }
+    @keyframes holo { to { background-position: 200% 0; } }
+
+    /* Cartes holo flottantes */
+    .card { position: absolute; z-index: -1; width: 92px; aspect-ratio: 63/88; border-radius: 9px; background: linear-gradient(160deg, #1E1E28, #101018); border: 1px solid rgba(255,255,255,.08); overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,.5); animation: float 9s ease-in-out infinite; opacity: .75; }
+    .card::after { content: ""; position: absolute; inset: 0; background: var(--holo); background-size: 250% 250%; mix-blend-mode: color-dodge; opacity: .28; animation: holo 6s linear infinite; }
+    .card::before { content: ""; position: absolute; inset: 8px 8px 38%; border-radius: 5px; background: rgba(255,255,255,.06); }
+    .c1 { left: 9%; top: 18%; rotate: -14deg; }
+    .c2 { right: 10%; top: 24%; rotate: 11deg; animation-delay: -3s; width: 76px; }
+    .c3 { right: 22%; bottom: 30%; rotate: -6deg; animation-delay: -6s; width: 60px; opacity: .45; }
+    @keyframes float { 50% { translate: 0 -14px; } }
+
+    main { width: 100%; max-width: 34rem; text-align: center; }
+    .badge { display: inline-flex; align-items: center; gap: .45rem; padding: .38rem .8rem .38rem .45rem; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); font-size: .85rem; color: var(--text-2); backdrop-filter: blur(12px); }
+    .badge img { width: 1.35rem; height: 1.35rem; border-radius: .35rem; }
+    h1 { margin: 1.4rem 0 1rem; font-size: clamp(2.3rem, 8vw, 3.6rem); line-height: 1.08; letter-spacing: -.03em; font-weight: 600; }
+    h1 em { font-family: ui-serif, "New York", "Iowan Old Style", Georgia, serif; font-weight: 400; letter-spacing: -.01em; background: var(--holo); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: holo 8s linear infinite; padding-right: .08em; }
+    .lead { margin: 0 auto 2rem; max-width: 26rem; color: var(--text-2); font-size: 1.05rem; }
+
+    form { display: flex; gap: .4rem; padding: .35rem; border-radius: 1rem; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); backdrop-filter: blur(18px); box-shadow: 0 10px 40px rgba(36,112,240,.18); max-width: 27rem; margin: 0 auto; }
+    form:focus-within { border-color: rgba(57,197,255,.55); }
+    input[type=email] { flex: 1; min-width: 0; padding: .8rem .85rem; border: 0; outline: 0; background: transparent; color: var(--text); font: inherit; }
+    input::placeholder { color: var(--text-3); }
+    button { flex: none; min-height: 44px; padding: 0 1.1rem; border: 0; border-radius: .7rem; background: var(--text); color: var(--bg); font-family: inherit; font-size: .95rem; font-weight: 600; cursor: pointer; transition: transform .15s, opacity .15s; }
+    button:active { transform: scale(.97); }
+    button:disabled { opacity: .55; cursor: default; }
+    .trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+    .gift { display: inline-flex; align-items: center; gap: .5rem; margin-top: 1.25rem; padding: .5rem .9rem; border-radius: 999px; background: rgba(36,112,240,.12); border: 1px solid rgba(36,112,240,.35); color: #CFE0FF; font-size: .92rem; }
+    .count { margin: .9rem 0 0; color: var(--text-2); font-size: .9rem; }
+    .count strong { color: var(--text); font-variant-numeric: tabular-nums; }
+    .status { min-height: 1.5rem; margin: .8rem 0 0; font-size: .92rem; color: var(--text-2); }
+    .status.error { color: #FF8A8A; }
+    .done { padding: 1.2rem 1rem; border-radius: 1rem; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); max-width: 27rem; margin: 0 auto; }
+    .done h2 { margin: 0 0 .3rem; font-size: 1.2rem; }
+    .done p { margin: 0; color: var(--text-2); }
+    .legal { margin-top: 1.6rem; font-size: .78rem; color: var(--text-3); }
+    .legal a { color: var(--text-2); }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    @media (max-width: 560px) {
+      .card { width: 64px; } .c2 { width: 54px; } .c3 { display: none; }
+      .c1 { left: 4%; top: 7%; } .c2 { right: 5%; top: 11%; }
+      form { flex-direction: column; } button { min-height: 48px; }
+      .horizon { bottom: calc(-200vw + 16svh); width: 200vw; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
   </style>
 </head>
-<body><main>
-  <img src="/invite/pokebook-icon.png" alt="Icône PokeBook">
-  <h1>Bientôt sur Android</h1>
-  <p>PokeBook arrive très vite sur Google Play. Reviens d’ici quelques semaines&nbsp;!</p>
-</main></body></html>
+<body>
+  <div class="scene">
+    <div class="stars" aria-hidden="true"></div>
+    <div class="card c1" aria-hidden="true"></div>
+    <div class="card c2" aria-hidden="true"></div>
+    <div class="card c3" aria-hidden="true"></div>
+    <div class="horizon" aria-hidden="true"></div>
+
+    <main>
+      <span class="badge"><img src="/invite/pokebook-icon.png" alt="">PokeBook · Android</span>
+      <h1>Ta collection arrive<br>bientôt sur <em>Android.</em></h1>
+      <p class="lead">Scanne, estime et range tes cartes. Inscris-toi pour être prévenu dès la sortie sur Google Play.</p>
+
+      <div id="signup">
+        <form id="form" novalidate>
+          <label class="sr" for="email">Adresse e-mail</label>
+          <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="ton@email.fr" required>
+          <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button id="submit" type="submit">Me prévenir</button>
+        </form>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="gift">🎁 Un petit cadeau offert aux inscrits à la sortie</div>
+      <p id="count" class="count" hidden><strong id="count-n"></strong> dresseurs déjà inscrits</p>
+
+      <p class="legal">Un seul e-mail : celui de la sortie. Ton adresse est ensuite supprimée. <a href="/privacy.html#liste-attente">Confidentialité</a></p>
+    </main>
+  </div>
+
+  <script>
+    var API = 'https://pokebook-referrals.zastavnetchi-victor-bf0.workers.dev/waitlist/android';
+    var src = (new URLSearchParams(location.search).get('src') || '').slice(0, 32);
+
+    var stars = document.querySelector('.stars');
+    for (var i = 0; i < 46; i++) {
+      var s = document.createElement('i');
+      s.style.left = Math.random() * 100 + '%';
+      s.style.top = Math.random() * 75 + '%';
+      s.style.animationDelay = (-Math.random() * 4) + 's';
+      stars.appendChild(s);
+    }
+
+    // Vrai nombre d'inscrits, affiché à partir de 20.
+    function showCount(n) {
+      if (typeof n !== 'number' || n < 20) return;
+      document.getElementById('count-n').textContent = n.toLocaleString('fr-FR');
+      document.getElementById('count').hidden = false;
+    }
+    fetch(API).then(function (r) { return r.json(); }).then(function (d) { showCount(d.count); }).catch(function () {});
+
+    var form = document.getElementById('form');
+    var input = document.getElementById('email');
+    var button = document.getElementById('submit');
+    var status = document.getElementById('status');
+    function setStatus(text, isError) { status.textContent = text; status.className = 'status' + (isError ? ' error' : ''); }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!input.checkValidity()) { setStatus('Entre une adresse e-mail valide.', true); input.focus(); return; }
+      button.disabled = true; button.textContent = 'Envoi…'; setStatus('');
+      fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: input.value, src: src, website: form.website.value }) })
+        .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+        .then(function (res) {
+          if (!res.ok) throw res.d;
+          document.getElementById('signup').innerHTML =
+            '<div class="done" role="status"><h2>' + (res.d.already ? 'Tu es déjà inscrit !' : 'C’est noté !') + '</h2>' +
+            '<p>On t’écrit dès que PokeBook sort sur Android, avec ton cadeau.</p></div>';
+          showCount(res.d.count);
+        })
+        .catch(function (err) {
+          button.disabled = false; button.textContent = 'Me prévenir';
+          setStatus(err && err.error === 'invalid_email' ? 'Entre une adresse e-mail valide.' : 'Oups, ça n’a pas marché. Réessaie dans un instant.', true);
+        });
+    });
+  </script>
+</body>
+</html>
