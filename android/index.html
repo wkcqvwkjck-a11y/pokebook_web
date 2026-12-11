@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lkihFEPAKA9498Mri5qhfonXHR/XX5D7BUSqYDTBDmU=' https://challenges.cloudflare.com; img-src 'self'; style-src 'unsafe-inline'; connect-src https://pokebook-referrals.zastavnetchi-victor-bf0.workers.dev; frame-src https://challenges.cloudflare.com; form-action 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SXCHgfUF9ywHiVkKglHR0y6A1pscCAB70RPxsqbX6bw=' https://challenges.cloudflare.com; img-src 'self'; style-src 'unsafe-inline'; connect-src https://pokebook-referrals.zastavnetchi-victor-bf0.workers.dev; frame-src https://challenges.cloudflare.com; form-action 'none'; base-uri 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>PokeBook arrive sur Android</title>
@@ -224,6 +224,24 @@
     var status = document.getElementById('status');
     function setStatus(text, isError) { status.textContent = text; status.className = 'status' + (isError ? ' error' : ''); }
 
+    // Une inscription par appareil : identifiant aléatoire gardé sur l'appareil (aucune donnée personnelle).
+    function store(key, value) { try { if (value === undefined) return localStorage.getItem(key); localStorage.setItem(key, value); } catch (e) { return null; } }
+    var deviceId = store('pb_device');
+    if (!deviceId || !/^[a-f0-9-]{16,64}$/.test(deviceId)) {
+      deviceId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID()
+        : Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(16)), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+      store('pb_device', deviceId);
+    }
+    function showDone(title, gifted) {
+      if (gifted) {
+        document.getElementById('gift').classList.add('unlocked');
+        giftText.innerHTML = '<strong>Ton cadeau est réservé.</strong> Il t’attend à la sortie.';
+      }
+      document.getElementById('signup').innerHTML =
+        '<div class="done" role="status"><h2>' + title + '</h2><p>On t’écrit dès que PokeBook sort sur Android.</p></div>';
+    }
+    if (store('pb_waitlist') === 'done') showDone('Tu es déjà inscrit !', store('pb_gifted') === '1');
+
     // Cloudflare Turnstile : vérification anti-robot invisible, visible seulement en cas de doute.
     var SITEKEY = '0x4AAAAAAGqci2ZAV2mIQDlF';
     var widget = null, token = '', pending = false;
@@ -251,23 +269,19 @@
     function send() {
       pending = false;
       var t = token; token = '';
-      fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: input.value, src: src, website: form.website.value, turnstile: t }) })
+      fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: input.value, src: src, website: form.website.value, turnstile: t, device: deviceId }) })
         .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
         .then(function (res) {
           if (!res.ok) throw res.d;
-          if (res.d.gifted) {
-            document.getElementById('gift').classList.add('unlocked');
-            giftText.innerHTML = '<strong>Ton cadeau est réservé.</strong> Il t’attend à la sortie.';
-          }
-          document.getElementById('signup').innerHTML =
-            '<div class="done" role="status"><h2>' + (res.d.already ? 'Tu es déjà inscrit !' : 'C’est noté !') + '</h2>' +
-            '<p>On t’écrit dès que PokeBook sort sur Android.</p></div>';
+          store('pb_waitlist', 'done'); store('pb_gifted', res.d.gifted ? '1' : '0');
+          showDone(res.d.already ? 'Tu es déjà inscrit !' : 'C’est noté !', res.d.gifted);
           showPlaces(res.d.count, res.d.giftLimit);
         })
         .catch(function (err) {
           var code = err && err.error;
           fail(code === 'invalid_email' ? 'Entre une adresse e-mail valide.'
-            : code === 'rate_limited' ? 'Trop d’inscriptions depuis ta connexion. Réessaie dans une heure.'
+            : code === 'limit_reached' ? 'Une seule inscription par appareil et par connexion : une adresse est déjà inscrite ici.'
+            : code === 'rate_limited' ? 'Trop de tentatives. Réessaie dans une minute.'
             : code === 'captcha_failed' ? 'Vérification anti-robot échouée. Réessaie.'
             : 'Oups, ça n’a pas marché. Réessaie dans un instant.');
         });
