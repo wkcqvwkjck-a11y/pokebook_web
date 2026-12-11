@@ -208,7 +208,7 @@
       }
       if (n < 50) return;
       document.getElementById('bar').style.width = Math.max(2, n / limit * 100) + '%';
-      document.getElementById('places-text').textContent = fmt(n) + ' / ' + fmt(limit) + ' cadeaux réservés';
+      document.getElementById('places-text').textContent = fmt(n) + ' / ' + fmt(limit) + ' places prises';
       document.getElementById('places').hidden = false;
     }
     fetch(API).then(function (r) { return r.json(); }).then(function (d) { showPlaces(d.count, d.giftLimit); }).catch(function () {});
