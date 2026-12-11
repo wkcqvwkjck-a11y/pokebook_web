@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SXCHgfUF9ywHiVkKglHR0y6A1pscCAB70RPxsqbX6bw=' https://challenges.cloudflare.com; img-src 'self'; style-src 'unsafe-inline'; connect-src https://pokebook-referrals.zastavnetchi-victor-bf0.workers.dev; frame-src https://challenges.cloudflare.com; form-action 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tHqjyjFWk/Zz3jaIwisTVslO7L1zwEGG2XYvKZcVHVc=' https://challenges.cloudflare.com; img-src 'self'; style-src 'unsafe-inline'; connect-src https://pokebook-referrals.zastavnetchi-victor-bf0.workers.dev; frame-src https://challenges.cloudflare.com; form-action 'none'; base-uri 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>PokeBook arrive sur Android</title>
@@ -158,8 +158,8 @@
 
     <main>
       <div class="brand"><img src="/invite/pokebook-icon.png" alt="">PokeBook</div>
-      <h1>Ta collection arrive<br>bientôt sur <span class="slab">Android</span></h1>
-      <p class="lead">Scanne, estime et range tes cartes. Inscris-toi pour être prévenu dès la sortie sur Google Play.</p>
+      <h1 data-i18n-html="title">Ta collection arrive<br>bientôt sur <span class="slab">Android</span></h1>
+      <p class="lead" data-i18n="lead">Scanne, estime et range tes cartes. Inscris-toi pour être prévenu dès la sortie sur Google Play.</p>
 
       <div class="gift" id="gift">
         <div class="mystery" aria-hidden="true">
@@ -168,30 +168,78 @@
           <i class="spark s1"></i><i class="spark s2"></i>
         </div>
         <div>
-          <div class="gift-label">Cadeau mystère</div>
-          <p class="gift-text" id="gift-text"><strong>Réservé aux 1&nbsp;000 premiers inscrits.</strong></p>
+          <div class="gift-label" data-i18n="giftLabel">Cadeau mystère</div>
+          <p class="gift-text" id="gift-text"><strong data-i18n="giftText">Réservé aux 1&nbsp;000 premiers inscrits.</strong></p>
           <div class="places" id="places" hidden><div class="bar"><i id="bar"></i></div><span id="places-text"></span></div>
         </div>
       </div>
 
       <div id="signup">
         <form id="form" novalidate>
-          <label class="sr" for="email">Adresse e-mail</label>
+          <label class="sr" for="email" data-i18n="emailLabel">Adresse e-mail</label>
           <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="ton@email.fr" required>
           <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button id="submit" type="submit">Me prévenir</button>
+          <button id="submit" type="submit" data-i18n="cta">Me prévenir</button>
         </form>
         <div id="ts" class="ts"></div>
         <p id="status" class="status" role="status" aria-live="polite"></p>
       </div>
 
-      <p class="legal">Un seul e-mail : celui de la sortie. Ton adresse est ensuite supprimée. <a href="/privacy.html#liste-attente">Confidentialité</a></p>
+      <p class="legal"><span data-i18n="legal">Un seul e-mail : celui de la sortie. Ton adresse est ensuite supprimée.</span> <a id="privacy" href="/privacy.html#liste-attente" data-i18n="privacy">Confidentialité</a></p>
     </main>
   </div>
 
   <script>
+    // Langue : français si l'appareil est en français, anglais sinon (forçable avec ?lang=fr ou ?lang=en).
+    var params = new URLSearchParams(location.search);
+    var forced = (params.get('lang') || '').toLowerCase();
+    var LANG = forced === 'fr' || forced === 'en' ? forced
+      : ((navigator.languages && navigator.languages[0]) || navigator.language || 'fr').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en';
+    var T = {
+      fr: {
+        pageTitle: 'PokeBook arrive sur Android',
+        title: 'Ta collection arrive<br>bientôt sur <span class="slab">Android</span>',
+        lead: 'Scanne, estime et range tes cartes. Inscris-toi pour être prévenu dès la sortie sur Google Play.',
+        giftLabel: 'Cadeau mystère', giftText: 'Réservé aux 1\u00a0000 premiers inscrits.',
+        emailLabel: 'Adresse e-mail', placeholder: 'ton@email.fr', cta: 'Me prévenir', sending: 'Envoi…',
+        legal: 'Un seul e-mail : celui de la sortie. Ton adresse est ensuite supprimée.', privacy: 'Confidentialité', privacyHref: '/privacy.html#liste-attente',
+        places: ' places prises', giftsGone: function (n) { return '<strong>Les ' + n + ' cadeaux sont partis.</strong> Inscris-toi quand même pour être prévenu.'; },
+        giftReserved: '<strong>Ton cadeau est réservé.</strong> Il t’attend à la sortie.',
+        doneNew: 'C’est noté !', doneAlready: 'Tu es déjà inscrit !', doneText: 'On t’écrit dès que PokeBook sort sur Android.',
+        checking: 'Vérification en cours…', invalidEmail: 'Entre une adresse e-mail valide.',
+        blocked: 'La vérification anti-robot est bloquée (bloqueur de pub ?). Désactive-le pour cette page.',
+        captchaError: 'Vérification anti-robot impossible. Recharge la page et réessaie.',
+        limitReached: 'Une seule inscription par appareil et par connexion : une adresse est déjà inscrite ici.',
+        rateLimited: 'Trop de tentatives. Réessaie dans une minute.', captchaFailed: 'Vérification anti-robot échouée. Réessaie.',
+        generic: 'Oups, ça n’a pas marché. Réessaie dans un instant.'
+      },
+      en: {
+        pageTitle: 'PokeBook is coming to Android',
+        title: 'Your collection is<br>coming to <span class="slab">Android</span>',
+        lead: 'Scan, value and organize your cards. Sign up to be notified as soon as it launches on Google Play.',
+        giftLabel: 'Mystery gift', giftText: 'Reserved for the first 1,000 signups.',
+        emailLabel: 'Email address', placeholder: 'you@email.com', cta: 'Notify me', sending: 'Sending…',
+        legal: 'Just one email: the launch one. Your address is deleted afterwards.', privacy: 'Privacy', privacyHref: '/privacy.html#waitlist-en',
+        places: ' spots taken', giftsGone: function (n) { return '<strong>All ' + n + ' gifts are gone.</strong> Sign up anyway to be notified.'; },
+        giftReserved: '<strong>Your gift is reserved.</strong> It’ll be waiting for you at launch.',
+        doneNew: 'You’re in!', doneAlready: 'You’re already signed up!', doneText: 'We’ll email you as soon as PokeBook launches on Android.',
+        checking: 'Checking you’re human…', invalidEmail: 'Enter a valid email address.',
+        blocked: 'The anti-bot check is blocked (ad blocker?). Disable it for this page.',
+        captchaError: 'The anti-bot check failed to load. Reload the page and try again.',
+        limitReached: 'One signup per device and per connection: an address is already registered here.',
+        rateLimited: 'Too many attempts. Try again in a minute.', captchaFailed: 'Anti-bot check failed. Try again.',
+        generic: 'Oops, something went wrong. Try again in a moment.'
+      }
+    }[LANG];
+    document.documentElement.lang = LANG;
+    document.title = T.pageTitle;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'), function (el) { el.textContent = T[el.getAttribute('data-i18n')]; });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-html]'), function (el) { el.innerHTML = T[el.getAttribute('data-i18n-html')]; });
+    document.getElementById('email').placeholder = T.placeholder;
+    document.getElementById('privacy').href = T.privacyHref;
+
     var API = 'https://pokebook-referrals.zastavnetchi-victor-bf0.workers.dev/waitlist/android';
-    var src = (new URLSearchParams(location.search).get('src') || '').slice(0, 32);
+    var src = (params.get('src') || '').slice(0, 32);
 
     var stars = document.querySelector('.stars');
     for (var i = 0; i < 46; i++) {
@@ -204,16 +252,16 @@
 
     // Places réelles : le Worker réserve le cadeau aux giftLimit premiers inscrits.
     var giftText = document.getElementById('gift-text');
-    function fmt(n) { return n.toLocaleString('fr-FR'); }
+    function fmt(n) { return n.toLocaleString(LANG === 'fr' ? 'fr-FR' : 'en-US'); }
     function showPlaces(n, limit) {
       if (typeof n !== 'number' || !limit) return;
       if (n >= limit) {
-        giftText.innerHTML = '<strong>Les ' + fmt(limit) + ' cadeaux sont partis.</strong> Inscris-toi quand même pour être prévenu.';
+        giftText.innerHTML = T.giftsGone(fmt(limit));
         return;
       }
       if (n < 50) return;
       document.getElementById('bar').style.width = Math.max(2, n / limit * 100) + '%';
-      document.getElementById('places-text').textContent = fmt(n) + ' / ' + fmt(limit) + ' places prises';
+      document.getElementById('places-text').textContent = fmt(n) + ' / ' + fmt(limit) + T.places;
       document.getElementById('places').hidden = false;
     }
     fetch(API).then(function (r) { return r.json(); }).then(function (d) { showPlaces(d.count, d.giftLimit); }).catch(function () {});
@@ -235,35 +283,35 @@
     function showDone(title, gifted) {
       if (gifted) {
         document.getElementById('gift').classList.add('unlocked');
-        giftText.innerHTML = '<strong>Ton cadeau est réservé.</strong> Il t’attend à la sortie.';
+        giftText.innerHTML = T.giftReserved;
       }
       document.getElementById('signup').innerHTML =
-        '<div class="done" role="status"><h2>' + title + '</h2><p>On t’écrit dès que PokeBook sort sur Android.</p></div>';
+        '<div class="done" role="status"><h2>' + title + '</h2><p>' + T.doneText + '</p></div>';
     }
-    if (store('pb_waitlist') === 'done') showDone('Tu es déjà inscrit !', store('pb_gifted') === '1');
+    if (store('pb_waitlist') === 'done') showDone(T.doneAlready, store('pb_gifted') === '1');
 
     // Cloudflare Turnstile : vérification anti-robot invisible, visible seulement en cas de doute.
     var SITEKEY = '0x4AAAAAAGqci2ZAV2mIQDlF';
     var widget = null, token = '', pending = false;
     window.onTurnstileLoad = function () {
       widget = turnstile.render('#ts', {
-        sitekey: SITEKEY, theme: 'dark', appearance: 'interaction-only', language: 'fr', 'refresh-expired': 'auto',
+        sitekey: SITEKEY, theme: 'dark', appearance: 'interaction-only', language: LANG, 'refresh-expired': 'auto',
         callback: function (t) { token = t; if (pending) send(); },
         'expired-callback': function () { token = ''; },
-        'error-callback': function () { token = ''; if (pending) fail('Vérification anti-robot impossible. Recharge la page et réessaie.'); }
+        'error-callback': function () { token = ''; if (pending) fail(T.captchaError); }
       });
     };
     function fail(message) {
-      pending = false; button.disabled = false; button.textContent = 'Me prévenir'; setStatus(message, true);
+      pending = false; button.disabled = false; button.textContent = T.cta; setStatus(message, true);
       token = ''; if (widget !== null && window.turnstile) turnstile.reset(widget);
     }
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      if (!input.checkValidity()) { setStatus('Entre une adresse e-mail valide.', true); input.focus(); return; }
-      button.disabled = true; button.textContent = 'Envoi…'; setStatus('');
-      if (!window.turnstile) { fail('La vérification anti-robot est bloquée (bloqueur de pub ?). Désactive-le pour cette page.'); return; }
-      if (token) send(); else { pending = true; setStatus('Vérification en cours…'); }
+      if (!input.checkValidity()) { setStatus(T.invalidEmail, true); input.focus(); return; }
+      button.disabled = true; button.textContent = T.sending; setStatus('');
+      if (!window.turnstile) { fail(T.blocked); return; }
+      if (token) send(); else { pending = true; setStatus(T.checking); }
     });
 
     function send() {
@@ -274,16 +322,16 @@
         .then(function (res) {
           if (!res.ok) throw res.d;
           store('pb_waitlist', 'done'); store('pb_gifted', res.d.gifted ? '1' : '0');
-          showDone(res.d.already ? 'Tu es déjà inscrit !' : 'C’est noté !', res.d.gifted);
+          showDone(res.d.already ? T.doneAlready : T.doneNew, res.d.gifted);
           showPlaces(res.d.count, res.d.giftLimit);
         })
         .catch(function (err) {
           var code = err && err.error;
-          fail(code === 'invalid_email' ? 'Entre une adresse e-mail valide.'
-            : code === 'limit_reached' ? 'Une seule inscription par appareil et par connexion : une adresse est déjà inscrite ici.'
-            : code === 'rate_limited' ? 'Trop de tentatives. Réessaie dans une minute.'
-            : code === 'captcha_failed' ? 'Vérification anti-robot échouée. Réessaie.'
-            : 'Oups, ça n’a pas marché. Réessaie dans un instant.');
+          fail(code === 'invalid_email' ? T.invalidEmail
+            : code === 'limit_reached' ? T.limitReached
+            : code === 'rate_limited' ? T.rateLimited
+            : code === 'captcha_failed' ? T.captchaFailed
+            : T.generic);
         });
     }
   </script>
