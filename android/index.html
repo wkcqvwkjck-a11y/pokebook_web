@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>PokeBook arrive sur Android</title>
-  <meta name="description" content="Inscris-toi pour être prévenu dès la sortie de PokeBook sur Android. 50 scans bonus offerts aux inscrits.">
+  <meta name="description" content="Inscris-toi pour être prévenu dès la sortie de PokeBook sur Android. Un petit cadeau t’attend.">
   <meta name="theme-color" content="#0C0C11">
   <meta property="og:type" content="website">
   <meta property="og:title" content="PokeBook arrive sur Android">
-  <meta property="og:description" content="Inscris-toi pour être prévenu dès la sortie. 50 scans bonus offerts aux inscrits.">
+  <meta property="og:description" content="Inscris-toi pour être prévenu dès la sortie. Un petit cadeau t’attend.">
   <meta property="og:image" content="https://pokebook.fr/invite/pokebook-icon.png">
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="/invite/pokebook-icon.png" type="image/png">
@@ -119,7 +119,7 @@
         <p id="status" class="status" role="status" aria-live="polite"></p>
       </div>
 
-      <div class="gift">🎁 50 scans bonus offerts aux inscrits à la sortie</div>
+      <div class="gift">🎁 Un petit cadeau offert aux inscrits à la sortie</div>
       <p id="count" class="count" hidden><strong id="count-n"></strong> dresseurs déjà inscrits</p>
 
       <p class="legal">Un seul e-mail : celui de la sortie. Ton adresse est ensuite supprimée. <a href="/privacy.html#liste-attente">Confidentialité</a></p>
@@ -163,7 +163,7 @@
           if (!res.ok) throw res.d;
           document.getElementById('signup').innerHTML =
             '<div class="done" role="status"><h2>' + (res.d.already ? 'Tu es déjà inscrit !' : 'C’est noté !') + '</h2>' +
-            '<p>On t’écrit dès que PokeBook sort sur Android, avec tes 50 scans bonus.</p></div>';
+            '<p>On t’écrit dès que PokeBook sort sur Android, avec ton cadeau.</p></div>';
           showCount(res.d.count);
         })
         .catch(function (err) {
