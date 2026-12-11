@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-No31cRuM8FQAJ+L1UX9iiUCl95Vit1lSgSlQNeh2OzQ='; img-src 'self'; style-src 'unsafe-inline'; connect-src https://pokebook-referrals.zastavnetchi-victor-bf0.workers.dev; form-action 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lkihFEPAKA9498Mri5qhfonXHR/XX5D7BUSqYDTBDmU=' https://challenges.cloudflare.com; img-src 'self'; style-src 'unsafe-inline'; connect-src https://pokebook-referrals.zastavnetchi-victor-bf0.workers.dev; frame-src https://challenges.cloudflare.com; form-action 'none'; base-uri 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>PokeBook arrive sur Android</title>
@@ -111,6 +111,8 @@
     button:disabled { opacity: .55; cursor: default; }
     .trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 
+    .ts { display: flex; justify-content: center; margin-top: .6rem; }
+    .ts:empty { display: none; }
     .status { min-height: 1.5rem; margin: .8rem 0 0; font-size: .92rem; color: var(--text-2); }
     .status.error { color: #FF8A8A; }
     .done { max-width: 27rem; margin: 0 auto; padding: 1.1rem 1rem; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
@@ -179,6 +181,7 @@
           <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button id="submit" type="submit">Me prévenir</button>
         </form>
+        <div id="ts" class="ts"></div>
         <p id="status" class="status" role="status" aria-live="polite"></p>
       </div>
 
@@ -221,11 +224,34 @@
     var status = document.getElementById('status');
     function setStatus(text, isError) { status.textContent = text; status.className = 'status' + (isError ? ' error' : ''); }
 
+    // Cloudflare Turnstile : vérification anti-robot invisible, visible seulement en cas de doute.
+    var SITEKEY = '0x4AAAAAAGqci2ZAV2mIQDlF';
+    var widget = null, token = '', pending = false;
+    window.onTurnstileLoad = function () {
+      widget = turnstile.render('#ts', {
+        sitekey: SITEKEY, theme: 'dark', appearance: 'interaction-only', language: 'fr', 'refresh-expired': 'auto',
+        callback: function (t) { token = t; if (pending) send(); },
+        'expired-callback': function () { token = ''; },
+        'error-callback': function () { token = ''; if (pending) fail('Vérification anti-robot impossible. Recharge la page et réessaie.'); }
+      });
+    };
+    function fail(message) {
+      pending = false; button.disabled = false; button.textContent = 'Me prévenir'; setStatus(message, true);
+      token = ''; if (widget !== null && window.turnstile) turnstile.reset(widget);
+    }
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!input.checkValidity()) { setStatus('Entre une adresse e-mail valide.', true); input.focus(); return; }
       button.disabled = true; button.textContent = 'Envoi…'; setStatus('');
-      fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: input.value, src: src, website: form.website.value }) })
+      if (!window.turnstile) { fail('La vérification anti-robot est bloquée (bloqueur de pub ?). Désactive-le pour cette page.'); return; }
+      if (token) send(); else { pending = true; setStatus('Vérification en cours…'); }
+    });
+
+    function send() {
+      pending = false;
+      var t = token; token = '';
+      fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: input.value, src: src, website: form.website.value, turnstile: t }) })
         .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
         .then(function (res) {
           if (!res.ok) throw res.d;
@@ -239,10 +265,14 @@
           showPlaces(res.d.count, res.d.giftLimit);
         })
         .catch(function (err) {
-          button.disabled = false; button.textContent = 'Me prévenir';
-          setStatus(err && err.error === 'invalid_email' ? 'Entre une adresse e-mail valide.' : 'Oups, ça n’a pas marché. Réessaie dans un instant.', true);
+          var code = err && err.error;
+          fail(code === 'invalid_email' ? 'Entre une adresse e-mail valide.'
+            : code === 'rate_limited' ? 'Trop d’inscriptions depuis ta connexion. Réessaie dans une heure.'
+            : code === 'captcha_failed' ? 'Vérification anti-robot échouée. Réessaie.'
+            : 'Oups, ça n’a pas marché. Réessaie dans un instant.');
         });
-    });
+    }
   </script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad" async defer></script>
 </body>
 </html>
