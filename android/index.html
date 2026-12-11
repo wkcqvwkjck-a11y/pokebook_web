@@ -72,20 +72,14 @@
     /* En-tête : sans fond, juste la marque */
     .brand { display: inline-flex; align-items: center; gap: .6rem; font: 700 .75rem/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--text-2); }
     .brand img { width: 1.6rem; height: 1.6rem; border-radius: .4rem; }
-    .brand span { width: 1.2rem; height: 1px; background: var(--line); }
 
     h1 { margin: 1.5rem 0 1rem; font-size: clamp(2.2rem, 7.4vw, 3.4rem); line-height: 1.1; letter-spacing: -.03em; font-weight: 600; }
     /* Étiquette « slab » carrée, comme les boîtiers gradés de l'app */
     .slab {
-      position: relative; display: inline-block; margin-top: .35rem; padding: .12em .45em .1em;
+      position: relative; display: inline-block; margin-top: .35rem; padding: 0;
       font: 900 .92em/1 var(--mono); letter-spacing: .02em; text-transform: uppercase;
       background: var(--holo); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
       animation: holo 8s linear infinite;
-    }
-    .slab::before {
-      content: ""; position: absolute; inset: 0; border: 2px solid transparent; border-radius: 4px;
-      background: var(--holo) border-box; background-size: 200% 100%; animation: holo 8s linear infinite;
-      -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
     }
     .lead { margin: 0 auto 2.2rem; max-width: 26rem; color: var(--text-2); font-size: 1.05rem; }
 
@@ -120,8 +114,10 @@
     .done { max-width: 27rem; margin: 0 auto; padding: 1.1rem 1rem; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
     .done h2 { margin: 0 0 .3rem; font-size: 1.15rem; }
     .done p { margin: 0; color: var(--text-2); }
-    .count { margin: .4rem 0 0; color: var(--text-2); font: 700 .78rem/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
-    .count strong { color: var(--text); }
+    .places { margin-top: .6rem; max-width: 15rem; }
+    .bar { height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
+    .bar i { display: block; height: 100%; width: 0; background: var(--holo); background-size: 200% 100%; animation: holo 6s linear infinite; transition: width 1s cubic-bezier(.2,.8,.2,1); }
+    .places span { display: block; margin-top: .4rem; font: 700 .7rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text-2); }
     .legal { margin-top: 1.4rem; font-size: .78rem; color: var(--text-3); }
     .legal a { color: var(--text-2); }
     .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -157,7 +153,7 @@
     <div class="horizon" aria-hidden="true"></div>
 
     <main>
-      <div class="brand"><img src="/invite/pokebook-icon.png" alt="">PokeBook<span></span>Android</div>
+      <div class="brand"><img src="/invite/pokebook-icon.png" alt="">PokeBook</div>
       <h1>Ta collection arrive<br>bientôt sur <span class="slab">Android</span></h1>
       <p class="lead">Scanne, estime et range tes cartes. Inscris-toi pour être prévenu dès la sortie sur Google Play.</p>
 
@@ -169,7 +165,8 @@
         </div>
         <div>
           <div class="gift-label">Cadeau mystère</div>
-          <p class="gift-text" id="gift-text"><strong>Réservé aux inscrits</strong>, débloqué le jour de la sortie.</p>
+          <p class="gift-text" id="gift-text"><strong>Réservé aux 1&nbsp;000 premiers inscrits</strong>, débloqué le jour de la sortie.</p>
+          <div class="places" id="places" hidden><div class="bar"><i id="bar"></i></div><span id="places-text"></span></div>
         </div>
       </div>
 
@@ -182,7 +179,6 @@
         </form>
         <p id="status" class="status" role="status" aria-live="polite"></p>
       </div>
-      <p id="count" class="count" hidden><strong id="count-n"></strong> dresseurs inscrits</p>
 
       <p class="legal">Un seul e-mail : celui de la sortie. Ton adresse est ensuite supprimée. <a href="/privacy.html#liste-attente">Confidentialité</a></p>
     </main>
@@ -201,13 +197,21 @@
       stars.appendChild(s);
     }
 
-    // Vrai nombre d'inscrits, affiché à partir de 20.
-    function showCount(n) {
-      if (typeof n !== 'number' || n < 20) return;
-      document.getElementById('count-n').textContent = n.toLocaleString('fr-FR');
-      document.getElementById('count').hidden = false;
+    // Places réelles : le Worker réserve le cadeau aux giftLimit premiers inscrits.
+    var giftText = document.getElementById('gift-text');
+    function fmt(n) { return n.toLocaleString('fr-FR'); }
+    function showPlaces(n, limit) {
+      if (typeof n !== 'number' || !limit) return;
+      if (n >= limit) {
+        giftText.innerHTML = '<strong>Les ' + fmt(limit) + ' cadeaux sont partis.</strong> Inscris-toi quand même pour être prévenu.';
+        return;
+      }
+      if (n < 50) return;
+      document.getElementById('bar').style.width = Math.max(2, n / limit * 100) + '%';
+      document.getElementById('places-text').textContent = fmt(n) + ' / ' + fmt(limit) + ' cadeaux réservés';
+      document.getElementById('places').hidden = false;
     }
-    fetch(API).then(function (r) { return r.json(); }).then(function (d) { showCount(d.count); }).catch(function () {});
+    fetch(API).then(function (r) { return r.json(); }).then(function (d) { showPlaces(d.count, d.giftLimit); }).catch(function () {});
 
     var form = document.getElementById('form');
     var input = document.getElementById('email');
@@ -223,12 +227,14 @@
         .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
         .then(function (res) {
           if (!res.ok) throw res.d;
-          document.getElementById('gift').classList.add('unlocked');
-          document.getElementById('gift-text').innerHTML = '<strong>Ton cadeau est réservé.</strong> Il t’attend à la sortie.';
+          if (res.d.gifted) {
+            document.getElementById('gift').classList.add('unlocked');
+            giftText.innerHTML = '<strong>Ton cadeau est réservé.</strong> Il t’attend à la sortie.';
+          }
           document.getElementById('signup').innerHTML =
             '<div class="done" role="status"><h2>' + (res.d.already ? 'Tu es déjà inscrit !' : 'C’est noté !') + '</h2>' +
             '<p>On t’écrit dès que PokeBook sort sur Android.</p></div>';
-          showCount(res.d.count);
+          showPlaces(res.d.count, res.d.giftLimit);
         })
         .catch(function (err) {
           button.disabled = false; button.textContent = 'Me prévenir';
