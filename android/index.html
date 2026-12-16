@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>PokeBook arrive sur Android</title>
   <meta name="description" content="Inscris-toi pour être prévenu dès la sortie de PokeBook sur Android. Un petit cadeau t’attend.">
-  <meta name="theme-color" content="#faf8f1">
+  <meta name="theme-color" content="#ffffff">
   <meta property="og:type" content="website">
   <meta property="og:title" content="PokeBook arrive sur Android">
   <meta property="og:description" content="Inscris-toi pour être prévenu dès la sortie. Un petit cadeau t’attend.">
@@ -16,10 +16,10 @@
   <link rel="icon" href="/invite/pokebook-icon.png" type="image/png">
   <style>
     :root {
-      --paper: #faf8f1;
+      --paper: #ffffff;
       --ink: #171d29;
       --muted: #565c66;
-      --rule: #cecfc9;
+      --rule: #d9dee6;
       --blue: #104fdc;
     }
     * { box-sizing: border-box }
@@ -69,8 +69,17 @@
     .status:not(:empty), .ts:not(:empty) { margin-top: 10px }
     .error { color: #a52c18 }
     .done h2 { color: var(--blue); letter-spacing: -.04em }
-    .gift:not([hidden]) { display: flex; gap: 12px; align-items: flex-start; margin-top: 25px; font-size: .95rem }
-    .gift svg { flex: none; color: var(--blue) }
+    .gift[hidden] { display: none }
+    .gift { display: flex; gap: 19px; align-items: center; padding-left: 5px; margin-top: 25px; font-size: .95rem }
+    .gift img {
+      flex: none;
+      width: 54px;
+      height: auto;
+      border-radius: 5%;
+      transform: rotate(-8deg);
+      box-shadow: 0 3px 7px #15233b38;
+    }
+    #gift-text { text-wrap: balance }
     #places { color: var(--muted); font-size: .875rem; margin-top: 4px }
     footer { border-top: 1px solid var(--rule); gap: 20px; font-size: .85rem; color: var(--muted) }
 
@@ -84,7 +93,7 @@
       width: 49%;
       aspect-ratio: 261 / 360;
       border-radius: 5%;
-      box-shadow: 0 2px 4px #18191633, 0 14px 22px -8px #2b211950;
+      box-shadow: 0 2px 4px #18191633, 0 14px 22px -8px #15233b40;
     }
     .cards img:first-child { transform: translate(-41%, 10%) rotate(-16deg) }
     .cards img:nth-child(2) { transform: translate(41%, 10%) rotate(16deg) }
@@ -129,9 +138,7 @@
           <p id="status" class="status" role="status" aria-live="polite"></p>
         </div>
         <div class="gift" id="gift">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
-            <path d="M2 8h20v4H2zM4 12v9h16v-9M12 8v13M12 8C1 9 5-4 12 8c7-12 11 1 0 0Z"/>
-          </svg>
+          <img src="/android/cards/back.jpg" width="258" height="360" alt="">
           <div>
             <p id="gift-text" data-i18n="giftText">Un petit cadeau pour les 1 000 premiers inscrits.</p>
             <p id="places" hidden></p>
