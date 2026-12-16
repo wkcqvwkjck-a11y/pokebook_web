@@ -86,25 +86,43 @@
     .cards {
       display: grid;
       place-items: center;
-      padding-block: 12%;
+      padding-block: 6%;
     }
-    .cards img {
+    .cards > img {
       grid-area: 1 / 1;
       width: 49%;
       aspect-ratio: 261 / 360;
       border-radius: 5%;
       box-shadow: 0 2px 4px #18191633, 0 14px 22px -8px #15233b40;
     }
-    .cards img:first-child { transform: translate(-41%, 10%) rotate(-16deg) }
-    .cards img:nth-child(2) { transform: translate(41%, 10%) rotate(16deg) }
-    .cards img:last-child { transform: translateY(-4%) }
+    .cards > img:first-child { transform: translate(-41%, 10%) rotate(-16deg) }
+    .cards > img:nth-child(2) { transform: translate(41%, 10%) rotate(16deg) }
+    .phone {
+      grid-area: 1 / 1;
+      position: relative;
+      width: 38.5%;
+      aspect-ratio: 1 / 1.97;
+      overflow: hidden;
+      border-radius: 15% / 7.5%;
+      background: #101114;
+      box-shadow: 0 0 0 1px #777, 0 12px 24px #15233b40;
+    }
+    .phone img {
+      position: absolute;
+      inset: 1.4% 2.8%;
+      width: 94.4%;
+      height: 97.2%;
+      object-fit: cover;
+      object-position: bottom;
+      border-radius: 13% / 6.5%;
+    }
     @media (max-width: 850px) {
       .page { width: min(90%, 500px) }
       header, footer { padding: 12px 0 }
       .brand { font-size: 20px }
       .brand img { width: 34px }
       main { display: flex; flex-direction: column; justify-content: center; gap: 26px; padding: 20px 0 32px }
-      .cards { order: -1; width: min(85%, 31svh); padding-block: 3% 10% }
+      .cards { order: -1; width: min(85%, 31svh); padding-block: 2% 5% }
       h1 { font-size: clamp(2.6rem, 12vw, 4rem) }
       .lead { margin: 16px 0 20px }
       .gift { margin-top: 18px }
@@ -148,7 +166,7 @@
       <div class="cards" aria-hidden="true">
         <img src="/android/cards/c5.jpg" alt="">
         <img src="/android/cards/c3.jpg" alt="">
-        <img src="/android/cards/c1.jpg" alt="">
+        <div class="phone"><img src="/android/scan.webp" alt=""></div>
       </div>
     </main>
     <footer>
