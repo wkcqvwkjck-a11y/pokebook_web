@@ -74,54 +74,28 @@
     #places { color: var(--muted); font-size: .875rem; margin-top: 4px }
     footer { border-top: 1px solid var(--rule); gap: 20px; font-size: .85rem; color: var(--muted) }
 
-    /* Une page de classeur, avec les anneaux sur la marge gauche. */
-    .binder {
-      position: relative;
-      width: 84%;
-      margin: auto;
-      transform: rotate(7deg);
-      padding: 5% 4% 5% 10%;
-      background: #1456ed;
-      border-radius: 3% 6% 6% 3%;
-      box-shadow: inset 0 2px 3px #ffffff80, 0 5px #082c96, 3px 20px 24px -8px #162c5a45;
+    .cards {
+      display: grid;
+      place-items: center;
+      padding-block: 12%;
     }
-    .binder::before {
-      content: "";
-      position: absolute;
-      inset: 3% 3% 3% 7%;
-      background: #103da4;
-      border-radius: 3%;
-      box-shadow: 2px 2px #e8ebee, 4px 5px #bac8e3;
+    .cards img {
+      grid-area: 1 / 1;
+      width: 49%;
+      aspect-ratio: 261 / 360;
+      border-radius: 5%;
+      box-shadow: 0 2px 4px #18191633, 0 14px 22px -8px #2b211950;
     }
-    .sleeves { position: relative; display: grid; grid-template-columns: repeat(2, 1fr) }
-    .sleeves div {
-      padding: 5%;
-      border: 1px dashed #ffffff60;
-      background: #ffffff19;
-      box-shadow: inset 0 0 5px #ffffff50;
-    }
-    .sleeves img { display: block; width: 100%; aspect-ratio: 261/360; border-radius: 5%; box-shadow: 0 2px 4px #071e6e }
-    .sleeves::after { content: ""; position: absolute; inset: 0; background: linear-gradient(120deg, #fff2, transparent 38%, #fff2 46%, transparent 58%) }
-    .binder i {
-      position: absolute;
-      left: -3%;
-      width: 12%;
-      height: 2.5%;
-      background: linear-gradient(#76777c, white 32%, #a9acb1 64%, #494951);
-      border-radius: 20% / 50%;
-      box-shadow: 0 3px 3px #081d6e99;
-    }
-    .binder i:nth-of-type(1) { top: 14% }
-    .binder i:nth-of-type(2) { top: 49% }
-    .binder i:nth-of-type(3) { top: 84% }
+    .cards img:first-child { transform: translate(-41%, 10%) rotate(-16deg) }
+    .cards img:nth-child(2) { transform: translate(41%, 10%) rotate(16deg) }
+    .cards img:last-child { transform: translateY(-4%) }
     @media (max-width: 850px) {
       .page { width: min(90%, 500px) }
       header, footer { padding: 12px 0 }
       .brand { font-size: 20px }
       .brand img { width: 34px }
       main { display: flex; flex-direction: column; justify-content: center; gap: 26px; padding: 20px 0 32px }
-      .art { order: -1; width: 100%; height: clamp(120px, 24svh, 225px); overflow: hidden; border-bottom: 1px solid var(--rule) }
-      .binder { width: 76%; margin-top: 7%; transform: rotate(-6deg) }
+      .cards { order: -1; width: min(85%, 31svh); padding-block: 3% 10% }
       h1 { font-size: clamp(2.6rem, 12vw, 4rem) }
       .lead { margin: 16px 0 20px }
       .gift { margin-top: 18px }
@@ -164,16 +138,10 @@
           </div>
         </div>
       </section>
-      <div class="art" aria-hidden="true">
-        <div class="binder">
-          <div class="sleeves">
-            <div><img src="/android/cards/c1.jpg" alt=""></div>
-            <div><img src="/android/cards/c6.jpg" alt=""></div>
-            <div><img src="/android/cards/c5.jpg" alt=""></div>
-            <div><img src="/android/cards/c3.jpg" alt=""></div>
-          </div>
-          <i></i><i></i><i></i>
-        </div>
+      <div class="cards" aria-hidden="true">
+        <img src="/android/cards/c5.jpg" alt="">
+        <img src="/android/cards/c3.jpg" alt="">
+        <img src="/android/cards/c1.jpg" alt="">
       </div>
     </main>
     <footer>
