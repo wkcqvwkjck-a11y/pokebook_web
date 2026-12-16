@@ -2,193 +2,185 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tHqjyjFWk/Zz3jaIwisTVslO7L1zwEGG2XYvKZcVHVc=' https://challenges.cloudflare.com; img-src 'self'; style-src 'unsafe-inline'; connect-src https://pokebook-referrals.zastavnetchi-victor-bf0.workers.dev; frame-src https://challenges.cloudflare.com; form-action 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-itnF3ACrxz1zpwwAg07xniA51Ljz1cY+2BwSDOpm3Ng=' https://challenges.cloudflare.com; img-src 'self'; style-src 'unsafe-inline'; connect-src https://pokebook-referrals.zastavnetchi-victor-bf0.workers.dev; frame-src https://challenges.cloudflare.com; form-action 'none'; base-uri 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>PokeBook arrive sur Android</title>
   <meta name="description" content="Inscris-toi pour être prévenu dès la sortie de PokeBook sur Android. Un petit cadeau t’attend.">
-  <meta name="theme-color" content="#0C0C11">
+  <meta name="theme-color" content="#faf8f1">
   <meta property="og:type" content="website">
   <meta property="og:title" content="PokeBook arrive sur Android">
   <meta property="og:description" content="Inscris-toi pour être prévenu dès la sortie. Un petit cadeau t’attend.">
   <meta property="og:image" content="https://pokebook.fr/invite/pokebook-icon.png">
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="/invite/pokebook-icon.png" type="image/png">
-  <link rel="preload" as="image" href="/android/cards/back.jpg">
   <style>
     :root {
-      color-scheme: dark;
-      --bg: #0C0C11;
-      --surface: #16161E;
-      --line: rgba(255,255,255,.12);
-      --text: #F5F5F7;
-      --text-2: #A6A6B0;
-      --text-3: #73737D;
-      --blue: #2470F0;
-      --holo: linear-gradient(100deg, #2470F0, #7C5CFF 30%, #39C5FF 55%, #9DFFCB 75%, #2470F0);
-      --mono: ui-monospace, "SF Mono", SFMono-Regular, "Roboto Mono", "Droid Sans Mono", Menlo, Consolas, monospace;
+      --paper: #faf8f1;
+      --ink: #171d29;
+      --muted: #565c66;
+      --rule: #cecfc9;
+      --blue: #104fdc;
     }
-    * { box-sizing: border-box; }
-    html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--text); }
-    body { font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
-    .scene { position: relative; min-height: 100svh; display: grid; place-items: center; padding: 4.5rem 1.25rem calc(24svh + 2rem); isolation: isolate; overflow: hidden; }
-
-    /* Halo bleu PokeBook */
-    .scene::before {
-      content: ""; position: absolute; inset: 0; z-index: -4;
-      background:
-        radial-gradient(60% 55% at 50% 64%, rgba(36,112,240,.26), transparent 70%),
-        radial-gradient(40% 35% at 50% 72%, rgba(124,92,255,.16), transparent 70%);
+    * { box-sizing: border-box }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font: 1rem/1.45 Arial, sans-serif;
     }
-    /* Assombrit le centre pour garder le texte lisible au-dessus des cartes */
-    .scene::after {
-      content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none;
-      background: radial-gradient(34rem 26rem at 50% 46%, rgba(12,12,17,.92), rgba(12,12,17,.55) 60%, transparent 100%);
+    p, h1, h2 { margin: 0 }
+    .page {
+      width: min(1200px, 90%);
+      min-height: 100svh;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
     }
-    .stars { position: absolute; inset: 0; z-index: -4; pointer-events: none; }
-    .stars i { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff; opacity: .3; animation: twinkle 4s ease-in-out infinite; }
-    @keyframes twinkle { 50% { opacity: .06; } }
-
-    /* Vraies cartes en fond */
-    .deck { position: absolute; inset: 0; z-index: -3; pointer-events: none; }
-    .deck img {
-      position: absolute; width: var(--w); aspect-ratio: 63/88; object-fit: cover; border-radius: calc(var(--w) * .045);
-      left: var(--x); top: var(--y); rotate: var(--r); opacity: var(--o, .8); filter: blur(var(--b, 0)) saturate(.95);
-      box-shadow: 0 30px 60px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.06);
-      animation: float var(--d, 10s) ease-in-out infinite; animation-delay: var(--delay, 0s);
+    header, footer, .brand, nav { display: flex; align-items: center }
+    header, footer { justify-content: space-between; padding: 22px 0 }
+    header { border-bottom: 1px solid var(--rule) }
+    .brand { gap: 10px; font-size: 23px; font-weight: 750; letter-spacing: -.055em }
+    .brand img { width: 40px; border-radius: 23% }
+    nav { gap: 6px; font-size: 14px; color: var(--muted) }
+    nav a { padding: 12px 6px; text-decoration: none }
+    nav a[aria-current] { color: var(--blue); font-weight: bold }
+    a { color: inherit; text-underline-offset: 4px }
+    a:hover { text-decoration: underline }
+    main {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6%;
+      flex: 1;
+      align-items: center;
+      padding: clamp(52px, 8vh, 105px) 2%;
     }
-    @keyframes float { 50% { translate: 0 -12px; } }
+    h1 { font-size: clamp(3rem, 6.35vw, 5.4rem); line-height: .98; letter-spacing: -.075em }
+    h1 span { color: var(--blue) }
+    .lead { max-width: 39ch; font-size: clamp(1.05rem, 1.55vw, 1.3rem); margin: 24px 0 32px; letter-spacing: -.02em }
+    form { display: flex; gap: 8px }
+    input, button { font: inherit; border-radius: 9px; padding: 15px 18px }
+    input { min-width: 0; flex: 1; background: white; border: 1px solid #93979e; color: var(--ink) }
+    button { border: none; background: var(--blue); color: white; font-weight: bold; cursor: pointer }
+    button:hover { background: #0a3ab2 }
+    button:disabled { opacity: .7; cursor: wait }
+    :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px }
+    .sr, .trap { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; padding: 0 }
+    .status:not(:empty), .ts:not(:empty) { margin-top: 10px }
+    .error { color: #a52c18 }
+    .done h2 { color: var(--blue); letter-spacing: -.04em }
+    .gift:not([hidden]) { display: flex; gap: 12px; align-items: flex-start; margin-top: 25px; font-size: .95rem }
+    .gift svg { flex: none; color: var(--blue) }
+    #places { color: var(--muted); font-size: .875rem; margin-top: 4px }
+    footer { border-top: 1px solid var(--rule); gap: 20px; font-size: .85rem; color: var(--muted) }
 
-    /* Horizon holographique */
-    .horizon { position: absolute; left: 50%; bottom: calc(-160vw + 22svh); width: 160vw; aspect-ratio: 1; transform: translateX(-50%); z-index: -1; pointer-events: none; }
-    .horizon::before {
-      content: ""; position: absolute; inset: -3px; border-radius: 50%;
-      background: var(--holo); background-size: 200% 100%; animation: holo 8s linear infinite;
-      -webkit-mask: radial-gradient(circle, transparent 69.6%, #000 70.4%); mask: radial-gradient(circle, transparent 69.6%, #000 70.4%);
+    /* Une page de classeur, avec les anneaux sur la marge gauche. */
+    .binder {
+      position: relative;
+      width: 84%;
+      margin: auto;
+      transform: rotate(7deg);
+      padding: 5% 4% 5% 10%;
+      background: #1456ed;
+      border-radius: 3% 6% 6% 3%;
+      box-shadow: inset 0 2px 3px #ffffff80, 0 5px #082c96, 3px 20px 24px -8px #162c5a45;
     }
-    .horizon::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--bg); box-shadow: 0 -30px 80px rgba(57,197,255,.35), 0 -80px 160px rgba(36,112,240,.35); }
-    @keyframes holo { to { background-position: 200% 0; } }
-
-    main { width: 100%; max-width: 34rem; text-align: center; }
-
-    /* En-tête : sans fond, juste la marque */
-    .brand { display: inline-flex; align-items: center; gap: .6rem; font: 700 .75rem/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--text-2); }
-    .brand img { width: 1.6rem; height: 1.6rem; border-radius: .4rem; }
-
-    h1 { margin: 1.5rem 0 1rem; font-size: clamp(2.2rem, 7.4vw, 3.4rem); line-height: 1.1; letter-spacing: -.03em; font-weight: 600; }
-    /* Étiquette « slab » carrée, comme les boîtiers gradés de l'app */
-    .slab {
-      position: relative; display: inline-block; margin-top: .35rem; padding: 0;
-      font: 900 .92em/1 var(--mono); letter-spacing: .02em; text-transform: uppercase;
-      background: var(--holo); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
-      animation: holo 8s linear infinite;
+    .binder::before {
+      content: "";
+      position: absolute;
+      inset: 3% 3% 3% 7%;
+      background: #103da4;
+      border-radius: 3%;
+      box-shadow: 2px 2px #e8ebee, 4px 5px #bac8e3;
     }
-    .lead { margin: 0 auto 2.2rem; max-width: 26rem; color: var(--text-2); font-size: 1.05rem; }
-
-    /* Cadeau mystère */
-    .gift { display: flex; align-items: center; justify-content: center; gap: 1.1rem; margin: 0 auto 1.6rem; text-align: left; }
-    .mystery { position: relative; flex: none; width: 90px; aspect-ratio: 63/88; animation: bob 4s ease-in-out infinite; }
-    .mystery .face { position: absolute; inset: 0; border-radius: 5px; overflow: hidden; rotate: -8deg; box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 14px 30px rgba(0,0,0,.6), 0 0 34px rgba(57,197,255,.35); transition: transform .8s cubic-bezier(.2,.8,.2,1); transform-style: preserve-3d; }
-    .mystery img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .mystery .face::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.55) 45%, rgba(157,255,203,.35) 50%, transparent 62%); background-size: 300% 100%; mix-blend-mode: overlay; animation: sheen 3.2s ease-in-out infinite; }
-    .mystery b { position: absolute; inset: 0; display: grid; place-items: center; rotate: -8deg; font: 900 2.5rem/1 var(--mono); color: #fff; text-shadow: 0 0 12px rgba(57,197,255,.9), 0 2px 6px rgba(0,0,0,.8); }
-    .mystery .spark { position: absolute; width: 6px; height: 6px; background: #fff; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation: twinkle 2.4s ease-in-out infinite; }
-    .mystery .s1 { top: -8px; right: -10px; width: 10px; height: 10px; }
-    .mystery .s2 { bottom: 6px; left: -12px; animation-delay: -1.2s; }
-    @keyframes sheen { 0% { background-position: 120% 0; } 60%, 100% { background-position: -40% 0; } }
-    @keyframes bob { 50% { translate: 0 -5px; } }
-    .gift-label { font: 800 .72rem/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: #9DFFCB; margin-bottom: .45rem; }
-    .gift-text { margin: 0; color: var(--text-2); font-size: .95rem; line-height: 1.4; max-width: 15rem; }
-    .gift-text strong { color: var(--text); font-weight: 600; }
-    .unlocked .face { transform: scale(1.1) rotate(4deg); box-shadow: 0 0 0 1px rgba(157,255,203,.5), 0 14px 30px rgba(0,0,0,.6), 0 0 50px rgba(157,255,203,.55); }
-
-    form { display: flex; gap: .4rem; padding: .35rem; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 10px 40px rgba(36,112,240,.18); max-width: 27rem; margin: 0 auto; }
-    form:focus-within { border-color: rgba(57,197,255,.55); }
-    input[type=email] { flex: 1; min-width: 0; padding: .8rem .85rem; border: 0; outline: 0; background: transparent; color: var(--text); font: inherit; }
-    input::placeholder { color: var(--text-3); }
-    button { flex: none; min-height: 44px; padding: 0 1.15rem; border: 0; border-radius: 8px; background: var(--text); color: var(--bg); font-family: inherit; font-size: .95rem; font-weight: 600; cursor: pointer; transition: transform .15s, opacity .15s; }
-    button:active { transform: scale(.97); }
-    button:disabled { opacity: .55; cursor: default; }
-    .trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-
-    .ts { display: flex; justify-content: center; margin-top: .6rem; }
-    .ts:empty { display: none; }
-    .status { min-height: 1.5rem; margin: .8rem 0 0; font-size: .92rem; color: var(--text-2); }
-    .status.error { color: #FF8A8A; }
-    .done { max-width: 27rem; margin: 0 auto; padding: 1.1rem 1rem; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
-    .done h2 { margin: 0 0 .3rem; font-size: 1.15rem; }
-    .done p { margin: 0; color: var(--text-2); }
-    .places { margin-top: .6rem; max-width: 15rem; }
-    .bar { height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
-    .bar i { display: block; height: 100%; width: 0; background: var(--holo); background-size: 200% 100%; animation: holo 6s linear infinite; transition: width 1s cubic-bezier(.2,.8,.2,1); }
-    .places span { display: block; margin-top: .4rem; font: 700 .7rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text-2); }
-    .legal { margin-top: 1.4rem; font-size: .78rem; color: var(--text-3); }
-    .legal a { color: var(--text-2); }
-    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-
-    @media (max-width: 640px) {
-      .scene { padding-top: 3.5rem; }
-      .deck img { width: calc(var(--w) * .62); opacity: calc(var(--o, .8) * .7); }
-      .deck .wide { display: none; }
-      .scene::after { background: radial-gradient(26rem 30rem at 50% 48%, rgba(12,12,17,.9), rgba(12,12,17,.5) 65%, transparent 100%); }
-      form { flex-direction: column; } button { min-height: 48px; }
-      .horizon { bottom: calc(-200vw + 14svh); width: 200vw; }
+    .sleeves { position: relative; display: grid; grid-template-columns: repeat(2, 1fr) }
+    .sleeves div {
+      padding: 5%;
+      border: 1px dashed #ffffff60;
+      background: #ffffff19;
+      box-shadow: inset 0 0 5px #ffffff50;
     }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+    .sleeves img { display: block; width: 100%; aspect-ratio: 261/360; border-radius: 5%; box-shadow: 0 2px 4px #071e6e }
+    .sleeves::after { content: ""; position: absolute; inset: 0; background: linear-gradient(120deg, #fff2, transparent 38%, #fff2 46%, transparent 58%) }
+    .binder i {
+      position: absolute;
+      left: -3%;
+      width: 12%;
+      height: 2.5%;
+      background: linear-gradient(#76777c, white 32%, #a9acb1 64%, #494951);
+      border-radius: 20% / 50%;
+      box-shadow: 0 3px 3px #081d6e99;
+    }
+    .binder i:nth-of-type(1) { top: 14% }
+    .binder i:nth-of-type(2) { top: 49% }
+    .binder i:nth-of-type(3) { top: 84% }
+    @media (max-width: 850px) {
+      .page { width: min(90%, 500px) }
+      header, footer { padding: 12px 0 }
+      .brand { font-size: 20px }
+      .brand img { width: 34px }
+      main { display: flex; flex-direction: column; justify-content: center; gap: 26px; padding: 20px 0 32px }
+      .art { order: -1; width: 100%; height: clamp(120px, 24svh, 225px); overflow: hidden; border-bottom: 1px solid var(--rule) }
+      .binder { width: 76%; margin-top: 7%; transform: rotate(-6deg) }
+      h1 { font-size: clamp(2.6rem, 12vw, 4rem) }
+      .lead { margin: 16px 0 20px }
+      .gift { margin-top: 18px }
+      footer { flex-wrap: wrap; gap: 6px }
+      footer a { padding: 8px 0 }
+    }
+    @media (max-width: 480px) {
+      form { flex-direction: column }
+      input, button { padding: 13px 15px }
+    }
   </style>
 </head>
 <body>
-  <div class="scene">
-    <div class="stars" aria-hidden="true"></div>
-    <div class="deck" aria-hidden="true">
-      <img src="/android/cards/c0.jpg"  alt="" style="--w:150px;--x:5%;--y:9%;--r:-12deg;--d:11s">
-      <img src="/android/cards/c7.jpg"  alt="" style="--w:142px;--x:calc(95% - 142px);--y:7%;--r:10deg;--d:12s;--delay:-4s">
-      <img src="/android/cards/c3.jpg"  alt="" style="--w:118px;--x:15%;--y:50%;--r:9deg;--o:.65;--delay:-2s">
-      <img src="/android/cards/c5.jpg"  alt="" style="--w:120px;--x:calc(85% - 120px);--y:53%;--r:-9deg;--o:.65;--delay:-6s">
-      <img src="/android/cards/c1.jpg"  alt="" style="--w:132px;--x:-2%;--y:66%;--r:-20deg;--o:.55;--b:1px;--delay:-3s">
-      <img src="/android/cards/c9.jpg"  alt="" style="--w:128px;--x:calc(101% - 128px);--y:69%;--r:18deg;--o:.55;--b:1px;--delay:-7s">
-      <img class="wide" src="/android/cards/c2.jpg"  alt="" style="--w:84px;--x:27%;--y:4%;--r:-6deg;--o:.35;--b:2px;--delay:-5s">
-      <img class="wide" src="/android/cards/c10.jpg" alt="" style="--w:88px;--x:calc(73% - 88px);--y:5%;--r:7deg;--o:.35;--b:2px;--delay:-1s">
-      <img class="wide" src="/android/cards/c4.jpg"  alt="" style="--w:96px;--x:27%;--y:74%;--r:-11deg;--o:.4;--b:1.5px;--delay:-8s">
-      <img class="wide" src="/android/cards/c6.jpg"  alt="" style="--w:96px;--x:calc(73% - 96px);--y:76%;--r:12deg;--o:.4;--b:1.5px;--delay:-2.5s">
-      <img class="wide" src="/android/cards/c8.jpg"  alt="" style="--w:104px;--x:-3%;--y:30%;--r:14deg;--o:.45;--b:1.5px;--delay:-9s">
-      <img class="wide" src="/android/cards/c11.jpg" alt="" style="--w:104px;--x:calc(103% - 104px);--y:31%;--r:-15deg;--o:.45;--b:1.5px;--delay:-4.5s">
-    </div>
-    <div class="horizon" aria-hidden="true"></div>
-
-    <main>
+  <div class="page">
+    <header>
       <div class="brand"><img src="/invite/pokebook-icon.png" alt="">PokeBook</div>
-      <h1 data-i18n-html="title">Ta collection arrive<br>bientôt sur <span class="slab">Android</span></h1>
-      <p class="lead" data-i18n="lead">Scanne, estime et range tes cartes. Inscris-toi pour être prévenu dès la sortie sur Google Play.</p>
-
-      <div class="gift" id="gift">
-        <div class="mystery" aria-hidden="true">
-          <div class="face"><img src="/android/cards/back.jpg" alt=""></div>
-          <b>?</b>
-          <i class="spark s1"></i><i class="spark s2"></i>
+      <nav><a href="?lang=fr" lang="fr" aria-label="Français">FR</a> / <a href="?lang=en" lang="en" aria-label="English">EN</a></nav>
+    </header>
+    <main>
+      <section>
+        <h1 data-i18n-html="title">PokeBook<br>sur <span>Android</span></h1>
+        <p class="lead" data-i18n="lead">Scanne tes cartes Pokémon, suis leur valeur et range-les dans tes classeurs. On te prévient dès la sortie sur Google Play.</p>
+        <div id="signup">
+          <form id="form" novalidate>
+            <label class="sr" for="email" data-i18n="emailLabel">Adresse e-mail</label>
+            <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="ton@email.fr" required>
+            <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button id="submit" type="submit" data-i18n="cta">Me prévenir</button>
+          </form>
+          <div id="ts" class="ts"></div>
+          <p id="status" class="status" role="status" aria-live="polite"></p>
         </div>
-        <div>
-          <div class="gift-label" data-i18n="giftLabel">Cadeau mystère</div>
-          <p class="gift-text" id="gift-text"><strong data-i18n="giftText">Réservé aux 1&nbsp;000 premiers inscrits.</strong></p>
-          <div class="places" id="places" hidden><div class="bar"><i id="bar"></i></div><span id="places-text"></span></div>
+        <div class="gift" id="gift">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 8h20v4H2zM4 12v9h16v-9M12 8v13M12 8C1 9 5-4 12 8c7-12 11 1 0 0Z"/>
+          </svg>
+          <div>
+            <p id="gift-text" data-i18n="giftText">Un petit cadeau pour les 1 000 premiers inscrits.</p>
+            <p id="places" hidden></p>
+          </div>
+        </div>
+      </section>
+      <div class="art" aria-hidden="true">
+        <div class="binder">
+          <div class="sleeves">
+            <div><img src="/android/cards/c1.jpg" alt=""></div>
+            <div><img src="/android/cards/c6.jpg" alt=""></div>
+            <div><img src="/android/cards/c5.jpg" alt=""></div>
+            <div><img src="/android/cards/c3.jpg" alt=""></div>
+          </div>
+          <i></i><i></i><i></i>
         </div>
       </div>
-
-      <div id="signup">
-        <form id="form" novalidate>
-          <label class="sr" for="email" data-i18n="emailLabel">Adresse e-mail</label>
-          <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="ton@email.fr" required>
-          <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button id="submit" type="submit" data-i18n="cta">Me prévenir</button>
-        </form>
-        <div id="ts" class="ts"></div>
-        <p id="status" class="status" role="status" aria-live="polite"></p>
-      </div>
-
-      <p class="legal"><span data-i18n="legal">Un seul e-mail : celui de la sortie. Ton adresse est ensuite supprimée.</span> <a id="privacy" href="/privacy.html#liste-attente" data-i18n="privacy">Confidentialité</a></p>
     </main>
+    <footer>
+      <p data-i18n="legal">Un seul e-mail à la sortie, puis on supprime ton adresse.</p>
+      <a id="privacy" href="/privacy.html#liste-attente" data-i18n="privacy">Confidentialité</a>
+    </footer>
   </div>
-
   <script>
     // Langue : français si l'appareil est en français, anglais sinon (forçable avec ?lang=fr ou ?lang=en).
     var params = new URLSearchParams(location.search);
@@ -198,11 +190,11 @@
     var T = {
       fr: {
         pageTitle: 'PokeBook arrive sur Android',
-        title: 'Ta collection arrive<br>bientôt sur <span class="slab">Android</span>',
-        lead: 'Scanne, estime et range tes cartes. Inscris-toi pour être prévenu dès la sortie sur Google Play.',
-        giftLabel: 'Cadeau mystère', giftText: 'Réservé aux 1\u00a0000 premiers inscrits.',
+        title: 'PokeBook<br>sur <span>Android</span>',
+        lead: 'Scanne tes cartes Pokémon, suis leur valeur et range-les dans tes classeurs. On te prévient dès la sortie sur Google Play.',
+        giftText: 'Un petit cadeau pour les 1\u00a0000 premiers inscrits.',
         emailLabel: 'Adresse e-mail', placeholder: 'ton@email.fr', cta: 'Me prévenir', sending: 'Envoi…',
-        legal: 'Un seul e-mail : celui de la sortie. Ton adresse est ensuite supprimée.', privacy: 'Confidentialité', privacyHref: '/privacy.html#liste-attente',
+        legal: 'Un seul e-mail à la sortie, puis on supprime ton adresse.', privacy: 'Confidentialité', privacyHref: '/privacy.html#liste-attente',
         places: ' places prises', giftsGone: function (n) { return '<strong>Les ' + n + ' cadeaux sont partis.</strong> Inscris-toi quand même pour être prévenu.'; },
         giftReserved: '<strong>Ton cadeau est réservé.</strong> Il t’attend à la sortie.',
         doneNew: 'C’est noté !', doneAlready: 'Tu es déjà inscrit !', doneText: 'On t’écrit dès que PokeBook sort sur Android.',
@@ -215,11 +207,11 @@
       },
       en: {
         pageTitle: 'PokeBook is coming to Android',
-        title: 'Your collection is<br>coming to <span class="slab">Android</span>',
-        lead: 'Scan, value and organize your cards. Sign up to be notified as soon as it launches on Google Play.',
-        giftLabel: 'Mystery gift', giftText: 'Reserved for the first 1,000 signups.',
+        title: 'PokeBook<br>on <span>Android</span>',
+        lead: 'Scan your Pokémon cards, track their value and organize them in binders. We’ll email you when PokeBook lands on Google Play.',
+        giftText: 'A little gift for the first 1,000 signups.',
         emailLabel: 'Email address', placeholder: 'you@email.com', cta: 'Notify me', sending: 'Sending…',
-        legal: 'Just one email: the launch one. Your address is deleted afterwards.', privacy: 'Privacy', privacyHref: '/privacy.html#waitlist-en',
+        legal: 'One email at launch, then we delete your address.', privacy: 'Privacy', privacyHref: '/privacy.html#waitlist-en',
         places: ' spots taken', giftsGone: function (n) { return '<strong>All ' + n + ' gifts are gone.</strong> Sign up anyway to be notified.'; },
         giftReserved: '<strong>Your gift is reserved.</strong> It’ll be waiting for you at launch.',
         doneNew: 'You’re in!', doneAlready: 'You’re already signed up!', doneText: 'We’ll email you as soon as PokeBook launches on Android.',
@@ -241,27 +233,25 @@
     var API = 'https://pokebook-referrals.zastavnetchi-victor-bf0.workers.dev/waitlist/android';
     var src = (params.get('src') || '').slice(0, 32);
 
-    var stars = document.querySelector('.stars');
-    for (var i = 0; i < 46; i++) {
-      var s = document.createElement('i');
-      s.style.left = Math.random() * 100 + '%';
-      s.style.top = Math.random() * 75 + '%';
-      s.style.animationDelay = (-Math.random() * 4) + 's';
-      stars.appendChild(s);
-    }
+    document.querySelectorAll('nav a').forEach(function (link) {
+      var url = new URL(location.href);
+      url.searchParams.set('lang', link.lang);
+      link.href = url.href;
+      if (link.lang === LANG) link.setAttribute('aria-current', 'page');
+    });
 
     // Places réelles : le Worker réserve le cadeau aux giftLimit premiers inscrits.
     var giftText = document.getElementById('gift-text');
     function fmt(n) { return n.toLocaleString(LANG === 'fr' ? 'fr-FR' : 'en-US'); }
     function showPlaces(n, limit) {
+      if (store('pb_waitlist') === 'done') return;
       if (typeof n !== 'number' || !limit) return;
       if (n >= limit) {
         giftText.innerHTML = T.giftsGone(fmt(limit));
         return;
       }
       if (n < 50) return;
-      document.getElementById('bar').style.width = Math.max(2, n / limit * 100) + '%';
-      document.getElementById('places-text').textContent = fmt(n) + ' / ' + fmt(limit) + T.places;
+      document.getElementById('places').textContent = fmt(n) + ' / ' + fmt(limit) + T.places;
       document.getElementById('places').hidden = false;
     }
     fetch(API).then(function (r) { return r.json(); }).then(function (d) { showPlaces(d.count, d.giftLimit); }).catch(function () {});
@@ -269,8 +259,8 @@
     var form = document.getElementById('form');
     var input = document.getElementById('email');
     var button = document.getElementById('submit');
-    var status = document.getElementById('status');
-    function setStatus(text, isError) { status.textContent = text; status.className = 'status' + (isError ? ' error' : ''); }
+    var statusLine = document.getElementById('status');
+    function setStatus(text, isError) { statusLine.textContent = text; statusLine.className = 'status' + (isError ? ' error' : ''); }
 
     // Une inscription par appareil : identifiant aléatoire gardé sur l'appareil (aucune donnée personnelle).
     function store(key, value) { try { if (value === undefined) return localStorage.getItem(key); localStorage.setItem(key, value); } catch (e) { return null; } }
@@ -281,10 +271,9 @@
       store('pb_device', deviceId);
     }
     function showDone(title, gifted) {
-      if (gifted) {
-        document.getElementById('gift').classList.add('unlocked');
-        giftText.innerHTML = T.giftReserved;
-      }
+      document.getElementById('gift').hidden = !gifted;
+      document.getElementById('places').hidden = true;
+      if (gifted) giftText.innerHTML = T.giftReserved;
       document.getElementById('signup').innerHTML =
         '<div class="done" role="status"><h2>' + title + '</h2><p>' + T.doneText + '</p></div>';
     }
@@ -294,8 +283,9 @@
     var SITEKEY = '0x4AAAAAAGqci2ZAV2mIQDlF';
     var widget = null, token = '', pending = false;
     window.onTurnstileLoad = function () {
+      if (!form.isConnected) return;
       widget = turnstile.render('#ts', {
-        sitekey: SITEKEY, theme: 'dark', appearance: 'interaction-only', language: LANG, 'refresh-expired': 'auto',
+        sitekey: SITEKEY, theme: 'light', appearance: 'interaction-only', language: LANG, 'refresh-expired': 'auto',
         callback: function (t) { token = t; if (pending) send(); },
         'expired-callback': function () { token = ''; },
         'error-callback': function () { token = ''; if (pending) fail(T.captchaError); }
@@ -323,7 +313,6 @@
           if (!res.ok) throw res.d;
           store('pb_waitlist', 'done'); store('pb_gifted', res.d.gifted ? '1' : '0');
           showDone(res.d.already ? T.doneAlready : T.doneNew, res.d.gifted);
-          showPlaces(res.d.count, res.d.giftLimit);
         })
         .catch(function (err) {
           var code = err && err.error;
