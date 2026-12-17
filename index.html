@@ -3,7 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PokeBook — Documentation Légale & Support</title>
+    <title>PokéBook — Télécharger sur l'App Store &amp; Support</title>
+    <meta name="description" content="Gestionnaire de collection et scanneur de cartes Pokémon pour iOS. Scanne tes cartes en 1 seconde, suis leur valeur et organise tes classeurs.">
+    <meta name="apple-itunes-app" content="app-id=6827129785">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="PokéBook — Scanner &amp; Collection de cartes Pokémon">
+    <meta property="og:description" content="Scanne tes cartes Pokémon en 1 seconde, découvre leur valeur et suis ta collection.">
+    <meta property="og:image" content="https://pokebook.fr/invite/pokebook-icon.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:image" content="https://pokebook.fr/invite/pokebook-icon.png">
+    <link rel="icon" href="/invite/pokebook-icon.png" type="image/png">
     <style>
         :root {
             --bg: #ffffff;
@@ -12,6 +21,9 @@
             --border: #d2d2d7;
             --link: #0066cc;
             --card-bg: #f5f5f7;
+            --badge-bg: #000000;
+            --badge-hover: #1d1d1f;
+            --badge-border: #000000;
         }
         @media (prefers-color-scheme: dark) {
             :root {
@@ -21,7 +33,13 @@
                 --border: #333336;
                 --link: #2997ff;
                 --card-bg: #1c1c1e;
+                --badge-bg: #000000;
+                --badge-hover: #1c1c1e;
+                --badge-border: #8e8e93;
             }
+        }
+        * {
+            box-sizing: border-box;
         }
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -29,27 +47,100 @@
             color: var(--text);
             line-height: 1.6;
             margin: 0;
-            padding: 40px 20px;
+            padding: 28px 20px 40px;
         }
         .container {
             max-width: 720px;
             margin: 0 auto;
         }
-        h1 {
-            font-size: 2.2rem;
-            margin-bottom: 0.3rem;
+        .app-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 14px 18px;
+            margin-bottom: 24px;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+            text-decoration: none;
+            color: inherit;
+        }
+        .brand-logo {
+            width: 44px;
+            height: 44px;
+            border-radius: 11px;
+            flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+        }
+        .brand-name {
+            font-size: 1.45rem;
+            font-weight: 700;
+            margin: 0;
+            letter-spacing: -0.025em;
+            line-height: 1.15;
+        }
+        .app-store-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 8px 14px;
+            border-radius: 10px;
+            background-color: var(--badge-bg);
+            border: 1px solid var(--badge-border);
+            color: #ffffff;
+            text-decoration: none;
+            flex-shrink: 0;
+            transition: background-color 0.15s ease, transform 0.15s ease;
+        }
+        .app-store-badge:hover {
+            background-color: var(--badge-hover);
+            transform: translateY(-1px);
+            text-decoration: none;
+        }
+        .app-store-badge:focus-visible {
+            outline: 3px solid var(--link);
+            outline-offset: 2px;
+        }
+        .app-store-badge svg {
+            width: 22px;
+            height: 22px;
+            flex-shrink: 0;
+            fill: currentColor;
+        }
+        .app-store-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.08;
+            text-align: left;
+        }
+        .app-store-small {
+            font-size: 0.65rem;
+            font-weight: 500;
+            letter-spacing: 0.01em;
+            opacity: 0.92;
+        }
+        .app-store-large {
+            font-size: 1rem;
+            font-weight: 600;
             letter-spacing: -0.02em;
         }
         p.subtitle {
             color: var(--text-secondary);
-            font-size: 1.1rem;
+            font-size: 1.08rem;
             margin-top: 0;
-            margin-bottom: 2rem;
+            margin-bottom: 1.75rem;
         }
         .nav-list {
             list-style: none;
             padding: 0;
-            margin: 2rem 0;
+            margin: 1.5rem 0 2rem;
             display: flex;
             flex-direction: column;
             gap: 12px;
@@ -82,11 +173,60 @@
             font-size: 0.85rem;
             color: var(--text-secondary);
         }
+        @media (max-width: 480px) {
+            body {
+                padding: 20px 14px 32px;
+            }
+            .app-bar {
+                padding: 12px 14px;
+                gap: 10px;
+            }
+            .brand {
+                gap: 10px;
+            }
+            .brand-logo {
+                width: 38px;
+                height: 38px;
+                border-radius: 9px;
+            }
+            .brand-name {
+                font-size: 1.2rem;
+            }
+            .app-store-badge {
+                padding: 7px 11px;
+                gap: 7px;
+            }
+            .app-store-badge svg {
+                width: 19px;
+                height: 19px;
+            }
+            .app-store-small {
+                font-size: 0.58rem;
+            }
+            .app-store-large {
+                font-size: 0.9rem;
+            }
+        }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>PokeBook</h1>
+        <header class="app-bar">
+            <a class="brand" href="/app-store">
+                <img class="brand-logo" src="/invite/pokebook-icon.png" alt="Logo PokéBook" width="44" height="44">
+                <h1 class="brand-name">PokéBook</h1>
+            </a>
+            <a class="app-store-badge" href="/app-store" aria-label="Télécharger PokéBook dans l'App Store">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1.01 2.97 1.08.08 2.16-.54 2.83-1.34z"/>
+                </svg>
+                <span class="app-store-text">
+                    <span class="app-store-small">Télécharger dans</span>
+                    <span class="app-store-large">l’App Store</span>
+                </span>
+            </a>
+        </header>
+
         <p class="subtitle">Gestionnaire de collection et scanneur de cartes Pokémon pour iOS.</p>
 
         <ul class="nav-list">
@@ -99,7 +239,7 @@
                 <p>Conditions d'utilisation de l'application, abonnements, avertissement de propriété intellectuelle et limitation de responsabilité.</p>
             </li>
             <li class="nav-item">
-                <a href="support.html">Assistance & Support Client</a>
+                <a href="support.html">Assistance &amp; Support Client</a>
                 <p>Aide à l'utilisation, gestion des abonnements, restauration des achats et formulaire de contact.</p>
             </li>
         </ul>
